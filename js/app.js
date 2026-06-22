@@ -51,8 +51,12 @@ class App {
     this.currentUnit = unitId;
 
     // Update URL
-    const newUrl = `${window.location.pathname}?unit=${unitId}`;
-    window.history.replaceState({}, '', newUrl);
+    try {
+      const newUrl = `${window.location.pathname}?unit=${unitId}`;
+      window.history.replaceState({}, '', newUrl);
+    } catch (e) {
+      console.warn("Could not update URL history state (running via file:// protocol)", e);
+    }
 
     // Get unit data
     const unitData = this.getUnitData(unitId);
